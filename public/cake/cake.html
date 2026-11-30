@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A birthday wish for Aira</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-width:0;color:#75495f;font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 45%,#fffafd 0,#fff0f5 72%,#f9dce8 100%)}
+    .cake-scene{position:relative;display:flex;min-height:100svh;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:18px;text-align:center}
+    .sparkle{position:absolute;color:#e2ae55;animation:twinkle 2.2s ease-in-out infinite}.sparkle-one{top:17%;left:19%;font-size:22px}.sparkle-two{top:25%;right:17%;font-size:17px;animation-delay:-.9s}.sparkle-three{bottom:20%;right:23%;font-size:20px;animation-delay:-1.4s}
+    .cake{display:grid;place-items:center;width:min(100%,290px);height:270px;padding:0;border:0;background:transparent;cursor:pointer;animation:float 3.2s ease-in-out infinite}.cake:focus-visible{outline:3px solid #c5789a;outline-offset:4px;border-radius:24px}
+    .cake-art{position:relative;width:260px;height:240px;max-width:100%;filter:drop-shadow(0 12px 13px #9d64802b);transition:transform .25s}.cake:hover .cake-art{transform:translateY(-4px) scale(1.02)}
+    .plate{position:absolute;bottom:4px;left:0;width:260px;max-width:100%;height:25px;border:2px solid #edc7d7;border-radius:50%;background:linear-gradient(#fff,#f8dce8);box-shadow:0 7px 12px #c4829b30}
+    .layer-bottom{position:absolute;bottom:17px;left:13px;width:234px;max-width:calc(100% - 26px);height:91px;border:2px solid #f2c8d7;border-radius:22px 22px 27px 27px;background:linear-gradient(90deg,#f5abc4,#ffe4ec 48%,#e995b4);box-shadow:inset 0 -9px #df83a5}
+    .layer-top{position:absolute;bottom:94px;left:55px;width:150px;height:75px;border:2px solid #f2c8d7;border-radius:19px 19px 20px 20px;background:linear-gradient(90deg,#fff6f8,#fff 52%,#f9dbe5);box-shadow:inset 0 -8px #efabc2}
+    .icing{position:absolute;height:22px;border-radius:50%;background:#fffafd;box-shadow:0 3px 4px #d98caa32}
+    .icing-bottom{bottom:94px;left:10px;width:240px;max-width:calc(100% - 20px)}.icing-bottom::before,.icing-bottom::after,.icing-top::before,.icing-top::after{position:absolute;content:"";width:16px;height:23px;border-radius:0 0 10px 10px;background:#fffafd}
+    .icing-bottom::before{left:48px;top:10px}.icing-bottom::after{right:53px;top:11px}
+    .icing-top{bottom:158px;left:52px;width:156px}.icing-top::before{left:37px;top:9px;width:13px;height:18px}.icing-top::after{right:38px;top:10px;width:13px;height:20px}
+    .sprinkle{position:absolute;z-index:2;width:9px;height:4px;border-radius:9px;background:#e58caf;transform:rotate(-28deg)}.s1{left:77px;bottom:52px}.s2{left:126px;bottom:36px;background:#e4b65c}.s3{right:62px;bottom:61px;background:#b69ad2}.s4{right:101px;bottom:119px;background:#e4b65c}.s5{left:83px;bottom:131px;background:#b69ad2}
+    .candle{position:absolute;z-index:3;bottom:160px;left:122px;width:16px;height:43px;border:1px solid #eab0c6;border-radius:6px 6px 2px 2px;background:repeating-linear-gradient(135deg,#fff 0 7px,#efb3c8 7px 13px)}
+    .flame{position:absolute;z-index:4;bottom:198px;left:120px;width:20px;height:29px;border-radius:55% 45% 52% 48%;transform:rotate(3deg);background:radial-gradient(ellipse at 50% 68%,#fff7bf 0 24%,#ffbd65 48%,#f28b79 76%);filter:drop-shadow(0 0 11px #ffcb76);transform-origin:50% 100%;animation:flicker .45s ease-in-out infinite alternate;transition:opacity .3s,transform .3s}
+    .wish-hint,.wish-message{max-width:300px;margin:2px 0;color:#8f6479;font-size:clamp(16px,4vw,20px);line-height:1.45}.wish-message{font-weight:bold;color:#d07599}.wish-message[hidden]{display:none}
+    .cake-scene.blown .flame{animation:blow-out .45s ease-out forwards}.cake-scene.blown .cake{animation:none;cursor:default}.cake-scene.blown .cake-art{transform:translateY(3px) scale(.99)}
+    @keyframes flicker{from{transform:rotate(-5deg) scale(.94)}to{transform:rotate(5deg) scale(1.05)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes twinkle{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}@keyframes blow-out{to{opacity:0;transform:translate(9px,-18px) scale(.25)}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <main class="cake-scene" id="cake-scene">
+    <span class="sparkle sparkle-one" aria-hidden="true">✦</span><span class="sparkle sparkle-two" aria-hidden="true">✧</span><span class="sparkle sparkle-three" aria-hidden="true">✦</span>
+    <button class="cake" id="cake" type="button" aria-label="Click the cake to blow out its candle">
+      <span class="cake-art" aria-hidden="true"><span class="plate"></span><span class="layer-bottom"></span><span class="layer-top"></span><span class="icing icing-bottom"></span><span class="icing icing-top"></span><span class="sprinkle s1"></span><span class="sprinkle s2"></span><span class="sprinkle s3"></span><span class="sprinkle s4"></span><span class="sprinkle s5"></span><span class="candle"></span><span class="flame"></span></span>
+    </button>
+    <p class="wish-hint" id="wish-hint">Tap the cake to blow out the candle ✨</p>
+    <p class="wish-message" id="wish-message" role="status" aria-live="polite" hidden>Make a wish, baby! ♡</p>
+  </main>
+  <script>
+    const scene=document.querySelector('#cake-scene'),cake=document.querySelector('#cake');
+    cake.addEventListener('click',()=>{if(scene.classList.contains('blown'))return;scene.classList.add('blown');cake.setAttribute('aria-label','The candle is out. Make a wish!');document.querySelector('#wish-hint').hidden=true;document.querySelector('#wish-message').hidden=false;});
+  </script>
+</body>
+</html>
